@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "repository": "RenNagasaki/MyDalamudPlugins",
+  "description": "Custom Dalamud plugin repository (pluginmaster.json) for the Echokraut plugin family.",
+  "topics": [
+    "dalamud",
+    "dalamud-plugin",
+    "ffxiv",
+    "plugin-repository"
+  ]
+}
