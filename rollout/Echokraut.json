@@ -1,0 +1,8 @@
+{
+  "plugin": "Echokraut",
+  "version": "0.20.0.0",
+  "apiLevel": 15,
+  "downloadUrl": "https://github.com/RenNagasaki/Echokraut/releases/download/0.20.0.0/latest.zip",
+  "betaSince": "2026-12-10T20:31:19Z",
+  "hold": false
+}
