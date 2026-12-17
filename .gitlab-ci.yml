@@ -1,14 +1,13 @@
-# GitLab is the primary remote; GitHub (RenNagasaki/MyDalamudPlugins) is a read-only mirror.
-# Additive push (--all --force + --tags) on every push to the default branch or a tag.
-# Never `git push --mirror`: it deletes GitHub-only tags and breaks the Releases attached to them.
-# GITHUB_USER / GITHUB_PAT are group-level CI variables. The GitHub path is hardcoded on purpose:
-# GITHUB_USER is the PAT owner, not necessarily the repo owner.
+# GitLab is the origin; GitHub (RenNagasaki/MyDalamudPlugins, .github/about.json) is a full-history mirror
+# of master and its tags, pushed by the shared template of private/claude after a clean privacy gate
+# (rules/github-mirror.md there). master stays the default branch: every Dalamud user reads its raw URL.
+# Release pipelines of the plugins push with ci.skip and start this pipeline through a trigger token.
 
-# Datenschutz-Gate vor dem GitHub-Mirror (Vorlage und Einrichtung: private/claude
-# › tools/ci/privacy-gate.gitlab-ci.yml).
 include:
   - project: private/claude
     file: tools/ci/privacy-gate.gitlab-ci.yml
+  - project: private/claude
+    file: tools/ci/github-mirror.gitlab-ci.yml
   - project: private/claude
     file: tools/ci/github-about.gitlab-ci.yml
 
@@ -16,23 +15,4 @@ stages:
   - privacy
   - mirror
 
-# Datenschutz-Gate: laeuft genau dann, wenn gespiegelt wird (rules wie mirror-to-github),
-# und bricht den Mirror bei einem Verweis auf Person/Infrastruktur ab.
-privacy-gate:
-  rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-    - if: $CI_COMMIT_TAG
-
 # site-check: not-listed
-mirror-to-github:
-  stage: mirror
-  image: alpine/git:latest
-  rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-    - if: $CI_COMMIT_TAG
-  script:
-    - git clone --mirror "$CI_REPOSITORY_URL" repo.git
-    - cd repo.git
-    - git remote add github "https://${GITHUB_USER}:${GITHUB_PAT}@github.com/RenNagasaki/MyDalamudPlugins.git"
-    - git push github --all --force
-    - git push github --tags
