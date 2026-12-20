@@ -19,7 +19,7 @@
   {
     "Author": "RenNagasaki",
     "Name": "Echosync",
-    "Punchline": "Getting annoyed trying to sync the story playthrough with your SO/Friend? Fret no fruther, here's Echosync!",
+    "Punchline": "Getting annoyed trying to sync the story playthrough with your SO/Friend? Fret no further, here's Echosync!",
     "Description": "Dialog sync plugin. To play together with friends, SYNCHRONOUSLY, without the need to talk. /es",
     "InternalName": "Echosync",
     "AssemblyVersion": "1.0.0.1",
@@ -30,7 +30,7 @@
     "DownloadLinkInstall": "https://github.com/RenNagasaki/Echosync/releases/download/1.0.0.1/latest.zip",
     "DownloadLinkTesting": "https://github.com/RenNagasaki/Echosync/releases/download/1.0.0.1/latest.zip",
     "DownloadLinkUpdate": "https://github.com/RenNagasaki/Echosync/releases/download/1.0.0.1/latest.zip",
-    "IconUrl": "https://raw.githubusercontent.com/RenNagasaki/Echosync/master/Echosync.png",
+    "IconUrl": "https://raw.githubusercontent.com/RenNagasaki/Echosync/main/Echosync.png",
     "TestingDalamudApiLevel": 15
   },
   {
